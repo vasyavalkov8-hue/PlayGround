@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101513" />
+  <title>DEADLINE — Last Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world"></canvas>
+    <div class="grain"></div>
+    <div id="vignette"></div>
+    <div id="damage-flash"></div>
+    <section id="title-screen" class="screen">
+      <div class="title-top"><span class="brand-mark">D<span>·</span>L</span><span class="top-label">SURVIVAL DIVISION / FIELD MANUAL 07</span><span class="status-pill"><i></i> SIGNAL ACTIVE</span></div>
+      <div class="title-content">
+        <p class="eyebrow"><span class="rule"></span> THE OUTBREAK HAS NO END</p>
+        <h1>DEAD<span>LINE</span></h1>
+        <p class="subtitle">LAST LIGHT</p>
+        <p class="intro">One survivor. 150 sectors. No extraction.<br/>Make every round count.</p>
+        <button id="deploy" class="primary-button"><span>DEPLOY TO SECTOR</span><b>↗</b></button>
+        <div class="title-foot"><span>SECTOR <b>001</b> / 150</span><span>FIELD KIT <b>STANDARD ISSUE</b></span></div>
+      </div>
+      <div class="title-side-note">NORTH DISTRICT <span>—</span> QUARANTINE ZONE</div>
+      <div class="title-coordinates">34°03'12.4"N&nbsp; 118°14'55.1"W</div>
+      <div class="corner-note"><span>01</span> SURVIVE THE NIGHT</div>
+    </section>
+    <section id="hud" class="hidden">
+      <header class="hud-header">
+        <div class="hud-brand"><span class="brand-mark small">D<span>·</span>L</span><div><b>DEADLINE</b><small>LAST LIGHT</small></div></div>
+        <div class="sector-block"><small>ACTIVE SECTOR</small><strong id="level">001 <em>/ 150</em></strong></div>
+        <div class="wave-block"><span class="pulse-dot"></span><div><small>THREAT LEVEL</small><strong id="wave-name">NIGHTFALL</strong></div></div>
+        <button id="pause-btn" class="icon-button" aria-label="Pause">Ⅱ</button>
+      </header>
+      <div class="objective"><span class="objective-mark">✳</span><span><b>ELIMINATE HOSTILES</b><small id="objective-text">Clear the sector to advance</small></span><strong id="hostile-count">00 <small>HOSTILES</small></strong></div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="hit-marker">✕</div>
+      <div class="kill-feed" id="kill-feed"></div>
+      <div class="center-message" id="center-message"></div>
+      <div class="hud-bottom">
+        <div class="vitals-panel"><div class="panel-label"><span>VITALS</span><span id="health-value">100%</span></div><div class="health-track"><i id="health-bar"></i></div><div class="bottom-meta"><span><i class="heart-icon">♥</i> COMBAT READY</span><span id="armor-label">ARMOR  <b>25</b></span></div></div>
+        <div class="weapon-panel"><div class="weapon-name"><span id="weapon-class">SIDEARM</span><b id="weapon-name">M9 SERVICE</b></div><div class="ammo-row"><strong id="ammo">12</strong><span class="ammo-divider">/</span><span id="reserve">072</span><span class="reload-text" id="reload-text">RELOADING</span></div><div class="weapon-hint" id="weapon-hint">[1] M9 &nbsp; [2] PUMP &nbsp; [3] RIFLE &nbsp; [Q] MELEE</div></div>
+        <div class="mini-map"><div class="map-label">LOCAL SCAN <span>● LIVE</span></div><div class="map-grid"><div class="map-sweep"></div><span class="map-player"></span><div id="map-pings"></div><i class="map-ring r1"></i><i class="map-ring r2"></i></div></div>
+      </div>
+      <div class="controls-tip" id="controls-tip"><kbd>W A S D</kbd> MOVE <kbd>MOUSE</kbd> AIM <kbd>CLICK</kbd> FIRE <kbd>R</kbd> RELOAD <kbd>Q</kbd> MELEE <kbd>F1</kbd> CHEATS</div>
+      <div id="cheat-panel" class="cheat-panel hidden">
+        <div class="cheat-head"><span>▰ FIELD OVERRIDE</span><button id="close-cheats">×</button></div>
+        <p>TRAINING PROTOCOLS <span>LOCAL ONLY</span></p>
+        <button class="cheat-option" data-cheat="god"><span><b>01</b> IMMORTAL</span><i class="toggle"></i></button>
+        <button class="cheat-option" data-cheat="ammo"><span><b>02</b> INFINITE AMMO</span><i class="toggle"></i></button>
+        <button class="cheat-option" data-cheat="damage"><span><b>03</b> OVERCHARGE</span><i class="toggle"></i></button>
+        <button class="cheat-option" data-cheat="clear"><span><b>04</b> CLEAR SECTOR</span><i class="cheat-arrow">↗</i></button>
+        <button class="cheat-option" data-cheat="skip"><span><b>05</b> SKIP SECTOR</span><i class="cheat-arrow">↗</i></button>
+        <small>F1 TOGGLE PANEL · CHEATS DO NOT AFFECT PROGRESS</small>
+      </div>
+      <div id="pause-screen" class="modal hidden"><div class="modal-card"><span class="eyebrow">FIELD MANUAL / 07</span><h2>PAUSED<span>.</span></h2><p>The dead can wait. You can't.</p><button id="resume" class="primary-button"><span>RETURN TO THE FIELD</span><b>↗</b></button><button id="restart" class="text-button">RESTART SECTOR</button><div class="pause-footer">WASD MOVE&nbsp; · &nbsp;MOUSE AIM&nbsp; · &nbsp;ESC PAUSE</div></div></div>
+      <div id="gameover-screen" class="modal hidden"><div class="modal-card"><span class="eyebrow">SIGNAL LOST / KIA</span><h2>LIGHTS<br/>OUT<span>.</span></h2><p id="gameover-copy">You made it further than most.</p><button id="retry" class="primary-button"><span>TRY AGAIN</span><b>↗</b></button></div></div>
+      <div id="level-screen" class="modal hidden"><div class="modal-card level-card"><span class="eyebrow">SECTOR SECURED</span><h2 id="level-title">002<span>.</span></h2><p id="level-copy">The horde grows. Stay sharp.</p><div class="level-reward"><span>SECTOR BONUS</span><b>+250 <small>SUPPLY CREDITS</small></b></div><button id="next-level" class="primary-button"><span>ENTER NEXT SECTOR</span><b>↗</b></button></div></div>
+      <div id="touch-controls"><div class="touch-stick" id="move-stick"><i></i></div><div class="touch-actions"><button id="touch-melee">MELEE</button><button id="touch-cycle">WEAPON</button><button id="touch-fire">FIRE</button><button id="touch-reload">↻</button></div></div>
+    </section>
+    <div class="loading" id="loading"><span class="brand-mark">D<span>·</span>L</span><b>ASSEMBLING FIELD KIT</b><i></i></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
